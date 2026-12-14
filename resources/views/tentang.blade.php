@@ -6,8 +6,8 @@
 <div class="row g-4">
  <div class="col-lg-8">
  @include('partials.header-halaman', ['judul' => 'Tentang Saya'])
- <p>Nama: M.Sabiq </p>
- <p>NIM: 25010340016</p>
+ <p>Nama: Mas Lukman</p>
+ <p>NIM: 25010240025</p>
  <p>Semester: Tiga</p>
  </div>
  <div class="col-lg-4">

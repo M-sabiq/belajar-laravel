@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
-    <h1 class="display-5 fw-bold">Warung Digital Omm Sabiq</h1>
+    <h1 class="display-5 fw-bold">Warung Digital Mas Lukman</h1>
     <p class="lead text-secondary">Makanan rumahan, harga bersahabat.</p>
     <a href="{{ route('menu.index') }}" class="btn btn-danger btn-lg">Lihat Menu</a>
 </section>
