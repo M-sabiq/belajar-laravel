@@ -2,31 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
+
 class MenuController extends Controller
 {
-    private function dataMenu(): array
-    {
-        return [
-            ['id' => 1, 'nama' => 'Nasi Goreng', 'harga' => 15000, 'kategori' => 'Makanan',
-             'tersedia' => true, 'deskripsi' => 'Pedas gurih, telur mata sapi.'],
-            ['id' => 2, 'nama' => 'Mie Ayam', 'harga' => 13000, 'kategori' => 'Makanan',
-             'tersedia' => false, 'deskripsi' => 'Kuah kaldu hangat, bakso kenyal.'],
-            ['id' => 3, 'nama' => 'Soto Ayam', 'harga' => 14000, 'kategori' => 'Makanan',
-             'tersedia' => true, 'deskripsi' => 'Kuah kuning segar, suwiran ayam.'],
-            ['id' => 4, 'nama' => 'Es Teh', 'harga' => 4000, 'kategori' => 'Minuman',
-             'tersedia' => true, 'deskripsi' => 'Segar, manisnya pas.'],
-        ];
-    }
-
     public function index()
     {
-        return view('menu.index', ['daftarMenu' => $this->dataMenu()]);
+        return view('menu.index', ['daftarMenu' => Menu::orderBy('id')->get()]);
     }
 
     public function show(int $id)
     {
-        $menu = collect($this->dataMenu())->firstWhere('id', $id);
-        abort_if(! $menu, 404);
+        $menu = Menu::findOrFail($id); // otomatis 404 jika tidak ada
 
         return view('menu.show', compact('menu'));
     }

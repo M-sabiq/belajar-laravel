@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PesanController;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::redirect('/home', '/');
 
 Route::get('/halo', function () {
@@ -16,14 +16,15 @@ Route::get('/menu/{id}', [MenuController::class, 'show'])->name('menu.show');
 
 Route::get('/pesan', [PesanController::class, 'create'])->name('pesan.create');
 Route::post('/pesan', [PesanController::class, 'store'])->name('pesan.store');
+Route::get('/pesanan', [PesanController::class, 'index'])->name('pesanan.index');
 
 Route::view('/kontak', 'kontak')->name('kontak');
 Route::view('/tentang', 'tentang')->name('tentang');
 
 Route::get('/profil', function () {
     $data = [
-        'nama' => 'Mas Lukman',
-        'warung' => 'Warung Digital Mas Lukman',
+        'nama' => 'Bu Sari',
+        'warung' => 'Warung Digital Bu Sari',
         'buka' => true,
         'jamBuka' => '07.00 - 21.00',
     ];
